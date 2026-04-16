@@ -1,0 +1,146 @@
+@zad5_HostAddress = http://localhost:5024
+
+### ROOMS CONTROLLER
+
+### Get all rooms
+GET {{zad5_HostAddress}}/api/rooms
+Accept: application/json
+
+### Get room by id (exists)
+GET {{zad5_HostAddress}}/api/rooms/1
+Accept: application/json
+
+### Get room by id (not found)
+GET {{zad5_HostAddress}}/api/rooms/999
+Accept: application/json
+
+### Get rooms from building
+GET {{zad5_HostAddress}}/api/rooms/building/B1
+Accept: application/json
+
+### Get rooms with filters
+GET {{zad5_HostAddress}}/api/rooms?minCapacity=20&hasProjector=true&activeOnly=true
+Accept: application/json
+
+### Create new room
+POST {{zad5_HostAddress}}/api/rooms
+Content-Type: application/json
+
+{
+  "name": "Sala Testowa",
+  "buildingCode": "T1",
+  "floor": 4,
+  "capacity": 25,
+  "hasProjector": true,
+  "isActive": true
+}
+
+### Update room
+PUT {{zad5_HostAddress}}/api/rooms/1
+Content-Type: application/json
+
+{
+  "name": "Zaktualizowana Sala A",
+  "buildingCode": "B1",
+  "floor": 1,
+  "capacity": 35,
+  "hasProjector": true,
+  "isActive": true
+}
+
+### Delete room (success - no reservations)
+DELETE {{zad5_HostAddress}}/api/rooms/6
+Accept: application/json
+
+### Delete room (fail - has active reservations)
+DELETE {{zad5_HostAddress}}/api/rooms/1
+Accept: application/json
+
+
+### RESERVATIONS CONTROLLER
+
+### Get all reservations
+GET {{zad5_HostAddress}}/api/reservations
+Accept: application/json
+
+### Get reservation by id
+GET {{zad5_HostAddress}}/api/reservations/1
+Accept: application/json
+
+### Get filtered reservations (date, status, roomId)
+GET {{zad5_HostAddress}}/api/reservations?date=2026-05-10&status=confirmed&roomId=1
+Accept: application/json
+
+### Create new reservation (success)
+POST {{zad5_HostAddress}}/api/reservations
+Content-Type: application/json
+
+{
+  "roomId": 1,
+  "organizerName": "Adam Kowal",
+  "topic": "Spotkanie projektowe",
+  "date": "2026-05-15T00:00:00",
+  "startTime": "14:00:00",
+  "endTime": "15:30:00",
+  "status": "planned"
+}
+
+### Create new reservation (fail - overlap)
+POST {{zad5_HostAddress}}/api/reservations
+Content-Type: application/json
+
+{
+  "roomId": 1,
+  "organizerName": "Zły Adam",
+  "topic": "Kolidujące spotkanie",
+  "date": "2026-05-10T00:00:00",
+  "startTime": "09:30:00",
+  "endTime": "10:30:00",
+  "status": "planned"
+}
+
+### Create new reservation (fail - inactive room)
+POST {{zad5_HostAddress}}/api/reservations
+Content-Type: application/json
+
+{
+  "roomId": 5,
+  "organizerName": "Ewa Testowa",
+  "topic": "Test nieaktywnej sali",
+  "date": "2026-05-20T00:00:00",
+  "startTime": "10:00:00",
+  "endTime": "11:00:00",
+  "status": "planned"
+}
+
+### Create new reservation (fail - validation EndTime <= StartTime)
+POST {{zad5_HostAddress}}/api/reservations
+Content-Type: application/json
+
+{
+  "roomId": 1,
+  "organizerName": "Błędne Czasowo",
+  "topic": "Złe godziny",
+  "date": "2026-05-20T00:00:00",
+  "startTime": "12:00:00",
+  "endTime": "11:00:00",
+  "status": "planned"
+}
+
+### Update reservation
+PUT {{zad5_HostAddress}}/api/reservations/1
+Content-Type: application/json
+
+{
+  "roomId": 1,
+  "organizerName": "Jan Kowalski",
+  "topic": "Szkolenie BHP - NOWY TEMAT",
+  "date": "2026-05-10T00:00:00",
+  "startTime": "09:00:00",
+  "endTime": "11:00:00",
+  "status": "confirmed"
+}
+
+### Delete reservation
+DELETE {{zad5_HostAddress}}/api/reservations/5
+Accept: application/json

@@ -1,0 +1,27 @@
+# Build and release directories
+[Bb]in/
+[Oo]bj/
+out/
+
+.idea/
+*.user
+*.userosscache
+*.sln.docuser
+*.suo
+*.user
+*.userosscache
+*.vshost.exe
+*.vshost.exe.config
+*.vshost.exe.manifest
+.idea/
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+*.nupkg
+packages/
+!packages/build/
+appsettings.Development.json
+
